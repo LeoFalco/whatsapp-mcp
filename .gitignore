@@ -7,3 +7,5 @@ packages/bridge/whatsapp-bridge
 packages/bridge/whatsapp-client
 
 node_modules/
+.claude/worktrees/
+packages/bridge/coverage.out
