@@ -4,3 +4,5 @@ whatsapp.log
 whatsapp-bridge/store/
 whatsapp-bridge/logs/
 whatsapp-bridge/whatsapp-bridge
+
+node_modules/
