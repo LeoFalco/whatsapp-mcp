@@ -52,16 +52,22 @@ jobs:
         run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
 
   server:
-    name: MCP server (Python)
+    name: MCP server (Go)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: packages/mcp-server
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          python-version: "3.11"
-          enable-cache: true
-          cache-dependency-glob: packages/mcp-server/uv.lock
-      - run: scripts/preflight.sh server
+          # The latest patch release, so govulncheck judges the standard library the server is built with today.
+          go-version: stable
+          check-latest: true
+          cache-dependency-path: packages/mcp-server/go.sum
+      - run: ../../scripts/preflight.sh server
+      - name: govulncheck
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
