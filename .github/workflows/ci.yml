@@ -57,7 +57,7 @@ jobs:
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: packages/mcp-server
+        working-directory: packages/mcp
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -67,7 +67,7 @@ jobs:
           # The latest patch release, so govulncheck judges the standard library the server is built with today.
           go-version: stable
           check-latest: true
-          cache-dependency-path: packages/mcp-server/go.sum
+          cache-dependency-path: packages/mcp/go.sum
       - run: ../../scripts/preflight.sh server
       - name: govulncheck
         run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
