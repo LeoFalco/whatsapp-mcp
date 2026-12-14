@@ -31,7 +31,7 @@ jobs:
       - run: scripts/preflight.sh lint
 
   bridge:
-    name: Bridge (Go)
+    name: Bridge
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -52,7 +52,7 @@ jobs:
         run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
 
   server:
-    name: MCP server (Go)
+    name: MCP server
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
